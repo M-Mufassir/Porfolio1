@@ -11,32 +11,54 @@ export function Contact({
   brandProfile,
   onCopyContact,
   copiedValue,
+  selectedTopicOverride,
+  onTopicChange,
+  showScopeStrip = true,
 }) {
   const [searchParams] = useSearchParams()
   const initialTopic = searchParams.get('topic')
   const matchedTopic =
     inquiryTopics.find((t) => t.toLowerCase() === (initialTopic || '').toLowerCase()) ||
     inquiryTopics[0] ||
-    'Software'
+    'Software & Website'
 
   const emailContact = contactLinks.find((c) => c.label.toLowerCase() === 'email')
+  const primaryPhone = contactLinks.find((c) => c.whatsapp)
   const [name, setName] = useState('')
   const [senderEmail, setSenderEmail] = useState('')
-  const [selectedTopic, setSelectedTopic] = useState(matchedTopic)
+  const [localTopic, setLocalTopic] = useState(matchedTopic)
   const [message, setMessage] = useState('')
+
+  const selectedTopic =
+    selectedTopicOverride && inquiryTopics.includes(selectedTopicOverride)
+      ? selectedTopicOverride
+      : localTopic
+
+  const setSelectedTopic = (nextTopic) => {
+    setLocalTopic(nextTopic)
+    onTopicChange?.(nextTopic)
+  }
 
   const handleInquirySubmit = (e) => {
     e.preventDefault()
     if (!emailContact) return
-    const subject = encodeURIComponent(`[Freelance / Project] ${selectedTopic} — ${name || 'Inquiry'}`)
+    const subject = encodeURIComponent(`[Inquiry] ${selectedTopic} — ${name || 'Project / Opportunity'}`)
     const body = encodeURIComponent(
-      `Hi Mufassir,\n\nName: ${name || 'Not provided'}\nEmail: ${senderEmail || 'Not provided'}\nFocus Area: ${selectedTopic}\n\n${message || 'Interested in collaborating on a project.'}`
+      `Hi Mufassir,\n\nName: ${name || 'Not provided'}\nEmail: ${senderEmail || 'Not provided'}\nTopic: ${selectedTopic}\n\n${message || 'Interested in working together or discussing an opportunity.'}`
     )
     window.location.href = `mailto:${emailContact.value}?subject=${subject}&body=${body}`
   }
 
+  const handleWhatsAppSubmit = () => {
+    const waBase = primaryPhone?.whatsapp || 'https://wa.me/94774233426'
+    const text = encodeURIComponent(
+      `Hi Mufassir, I'm ${name || 'reaching out'} regarding ${selectedTopic}. ${message || 'Let’s discuss details!'}`
+    )
+    window.open(`${waBase}?text=${text}`, '_blank', 'noopener,noreferrer')
+  }
+
   return (
-    <section className="section-open" id="contact">
+    <div className="section-open contact-layered-shell" id="contact">
       <div className="contact-split-layout">
         {/* Left Side: Direct Channels (Gmail, Both Phone/WhatsApp Lines, LinkedIn, GitHub) */}
         <Motion.div
@@ -46,14 +68,12 @@ export function Contact({
           transition={{ duration: 0.48 }}
           className="contact-left-col"
         >
-          <span className="section-eyebrow">Let&apos;s Work Together</span>
+          <span className="section-eyebrow">Direct Inquiries &amp; Collaboration</span>
           <h2 className="contact-big-title">
             <SplitText text="Let's build your next system." mode="words" />
           </h2>
           <p className="contact-lead-copy">
-            Available for freelance builds, technical consulting, and R&amp;D collaborations specializing in{' '}
-            <strong>Software</strong>, <strong>IoT</strong>, <strong>Embedded Systems</strong>, and{' '}
-            <strong>Robotics</strong>.
+            Whether you need a custom website or POS platform, an ESP32 IoT or hardware prototype, or want to discuss an engineering opportunity — let&apos;s talk directly.
           </p>
 
           <div className="contact-direct-list">
@@ -118,15 +138,20 @@ export function Contact({
           </div>
         </Motion.div>
 
-        {/* Right Side: Unboxed Underline-Input Freelance Inquiry Form */}
+        {/* Right Side: Structured Elevated Inquiry Form Card */}
         <Motion.form
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.48, delay: 0.08 }}
           onSubmit={handleInquirySubmit}
-          className="contact-underline-form"
+          className="contact-form-card"
         >
+          <div className="contact-form-head">
+            <span className="form-head-kicker">PROJECT &amp; OPPORTUNITY BRIEF</span>
+            <h3>Send an Inquiry</h3>
+          </div>
+
           <div className="form-row-two">
             <label className="underline-field">
               <span>Full Name</span>
@@ -134,7 +159,7 @@ export function Contact({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Your name"
+                placeholder="Your name or company"
               />
             </label>
 
@@ -150,7 +175,7 @@ export function Contact({
           </div>
 
           <div className="topic-selector-block">
-            <span className="topic-label">Freelance Focus Area</span>
+            <span className="topic-label">Inquiry Category</span>
             <div className="topic-chips-wrap">
               {inquiryTopics.map((topic) => {
                 const active = selectedTopic === topic
@@ -169,26 +194,35 @@ export function Contact({
           </div>
 
           <label className="underline-field">
-            <span>Project Brief or Inquiry</span>
+            <span>Project Details or Opportunity</span>
             <textarea
-              rows={3}
+              rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Describe the software app, IoT device, embedded firmware, or robotics build..."
+              placeholder="Tell me about the website, desktop app, IoT device, embedded hardware prototype, or career opportunity..."
             />
           </label>
 
           <div className="form-submit-row">
             <button type="submit" className="btn-dual-gradient">
               <Send size={15} aria-hidden="true" />
-              <span>Send Inquiry via Email</span>
+              <span>Send via Email</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppSubmit}
+              className="btn-outline-clean wa-btn"
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>WhatsApp Quick Chat</span>
             </button>
           </div>
         </Motion.form>
       </div>
 
-      {/* Freelance Focus Scope Summary Strip */}
-      {freelanceTracks?.length > 0 && (
+      {/* Optional Freelance Focus Scope Strip */}
+      {showScopeStrip && freelanceTracks?.length > 0 && (
         <div className="contact-scope-strip">
           {freelanceTracks.map((track) => (
             <button
@@ -204,6 +238,6 @@ export function Contact({
           ))}
         </div>
       )}
-    </section>
+    </div>
   )
 }

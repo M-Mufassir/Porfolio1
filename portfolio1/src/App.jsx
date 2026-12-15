@@ -9,6 +9,7 @@ import {
   brandProfile,
   contactLinks,
   education,
+  educationMilestones,
   engineeringProcess,
   experience,
   experiences,
@@ -20,6 +21,7 @@ import {
   inquiryTopics,
   interestAreas,
   navigationItems,
+  opportunityCards,
   projectCards,
   resumeLink,
   roboticsLearnings,
@@ -27,7 +29,6 @@ import {
   techRibbonItems,
 } from './data/portfolio.js'
 import {
-  BackgroundCanvas,
   CommandMenu,
   Footer,
   Header,
@@ -57,19 +58,20 @@ function App() {
   const location = useLocation()
   const lenisRef = useRef(null)
 
+  // Default to signature Two-Layered Navy ↔ White/Ash theme ("layered"); toggleable to Dual-Tone Navy ("dark")
   const [theme, setTheme] = useState(() => {
-    const saved = localStorage.getItem('portfolio-theme')
-    if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+    const saved = localStorage.getItem('portfolio-surface-theme')
+    if (saved === 'layered' || saved === 'dark') return saved
+    return 'layered'
   })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('portfolio-theme', theme)
+    localStorage.setItem('portfolio-surface-theme', theme)
   }, [theme])
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    setTheme((prev) => (prev === 'layered' ? 'dark' : 'layered'))
   }
 
   const handleCopyContact = (value, label = 'Contact') => {
@@ -95,7 +97,7 @@ function App() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.12,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -115,7 +117,7 @@ function App() {
     }
   }, [])
 
-  // Pause Lenis while a modal or command dialog is open so native modal scrolling works cleanly
+  // Pause Lenis while a modal or command dialog is open
   useEffect(() => {
     if (!lenisRef.current) return
     if (selectedProject || commandOpen) {
@@ -134,12 +136,32 @@ function App() {
     }
   }, [location.pathname])
 
+  const homeProps = {
+    brandProfile,
+    heroRoles,
+    techRibbonItems,
+    resumeLink,
+    aboutHighlights,
+    inlineMetrics,
+    education,
+    educationMilestones,
+    experiences,
+    skillSections,
+    interestAreas,
+    projectCards,
+    selectedProject,
+    setSelectedProject,
+    freelanceTracks,
+    opportunityCards,
+    inquiryTopics,
+    contactLinks,
+    onCopyContact: handleCopyContact,
+    copiedValue: copiedInfo?.value,
+  }
+
   return (
     <div className="site-shell">
-      <BackgroundCanvas theme={theme} />
       <MagneticCursor />
-      <div className="ambient-mesh-glow" aria-hidden="true" />
-      <div className="ambient-grid-layer" aria-hidden="true" />
 
       <Header
         brandProfile={brandProfile}
@@ -149,30 +171,16 @@ function App() {
         onOpenCommand={() => setCommandOpen(true)}
       />
 
-      <main className="page-open-shell" id="top">
+      <main className="page-layered-shell" id="top">
         <AnimatePresence mode="wait">
           <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <HomePage
-                  brandProfile={brandProfile}
-                  heroRoles={heroRoles}
-                  techRibbonItems={techRibbonItems}
-                  resumeLink={resumeLink}
-                  projectCards={projectCards}
-                  freelanceTracks={freelanceTracks}
-                  contactLinks={contactLinks}
-                  onOpenProject={setSelectedProject}
-                  onCopyContact={handleCopyContact}
-                  copiedValue={copiedInfo?.value}
-                />
-              }
-            />
+            <Route path="/" element={<HomePage {...homeProps} />} />
             <Route
               path="/about"
               element={
                 <AboutPage
+                  brandProfile={brandProfile}
+                  resumeLink={resumeLink}
                   aboutHighlights={aboutHighlights}
                   inlineMetrics={inlineMetrics}
                   education={education}
@@ -212,6 +220,7 @@ function App() {
               element={
                 <FreelancePage
                   freelanceTracks={freelanceTracks}
+                  opportunityCards={opportunityCards}
                   freelanceFaqs={freelanceFaqs}
                   contactLinks={contactLinks}
                   projectCards={projectCards}
@@ -244,23 +253,7 @@ function App() {
                 />
               }
             />
-            <Route
-              path="*"
-              element={
-                <HomePage
-                  brandProfile={brandProfile}
-                  heroRoles={heroRoles}
-                  techRibbonItems={techRibbonItems}
-                  resumeLink={resumeLink}
-                  projectCards={projectCards}
-                  freelanceTracks={freelanceTracks}
-                  contactLinks={contactLinks}
-                  onOpenProject={setSelectedProject}
-                  onCopyContact={handleCopyContact}
-                  copiedValue={copiedInfo?.value}
-                />
-              }
-            />
+            <Route path="*" element={<HomePage {...homeProps} />} />
           </Routes>
         </AnimatePresence>
       </main>

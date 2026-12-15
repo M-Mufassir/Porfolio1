@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'motion/react'
-import { Command, Menu, Moon, Sun, X } from 'lucide-react'
+import { Command, Layers, Menu, Moon, X } from 'lucide-react'
 
 export function Header({
   brandProfile,
@@ -12,22 +12,53 @@ export function Header({
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [headerTone, setHeaderTone] = useState('dark')
   const location = useLocation()
 
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 24)
+    const detectHeaderSurface = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+
+      if (theme === 'dark') {
+        setHeaderTone('dark')
+        return
+      }
+
+      // Inspect which layered surface band sits behind the navbar vertical midpoint
+      const probeY = 44
+      const bands = document.querySelectorAll('[data-surface]')
+      let matchedSurface = 'navy'
+      for (const band of bands) {
+        const rect = band.getBoundingClientRect()
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          matchedSurface = band.getAttribute('data-surface') || 'navy'
+          break
+        }
+      }
+      setHeaderTone(matchedSurface === 'navy' ? 'dark' : 'light')
     }
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+
+    window.addEventListener('scroll', detectHeaderSurface, { passive: true })
+    window.addEventListener('resize', detectHeaderSurface, { passive: true })
+    const timer = window.setTimeout(detectHeaderSurface, 60)
+    detectHeaderSurface()
+
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', detectHeaderSurface)
+      window.removeEventListener('resize', detectHeaderSurface)
+    }
+  }, [theme, location.pathname])
 
   return (
-    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+    <header
+      className={`site-header ${scrolled ? 'is-scrolled' : ''}`}
+      data-header-tone={headerTone}
+    >
       <Motion.div className="scroll-progress-line" style={{ scaleX }} aria-hidden="true" />
 
       <div className="header-inner">
@@ -42,7 +73,7 @@ export function Header({
           </picture>
         </Link>
 
-        {/* Multi-Page Navigation Links with Animated Active Underline */}
+        {/* Primary Multi-Page Navigation with Shared Spring Underline */}
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigationItems.map((item) => {
             const isActive =
@@ -82,34 +113,30 @@ export function Header({
           </button>
 
           <button
-            className="icon-action-btn"
+            className="icon-action-btn theme-mode-btn"
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label={
+              theme === 'dark'
+                ? 'Switch to Layered Navy & Ash contrast mode'
+                : 'Switch to Dual-Tone Deep Navy dark mode'
+            }
+            title={
+              theme === 'dark'
+                ? 'Switch to Layered Navy & Ash Mode'
+                : 'Switch to Deep Navy Dark Mode'
+            }
             type="button"
           >
-            {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+            {theme === 'dark' ? (
+              <Layers size={15} aria-hidden="true" />
+            ) : (
+              <Moon size={15} aria-hidden="true" />
+            )}
           </button>
 
-          <div className="header-cta-wrap">
-            <Link className="header-cta" to="/contact">
-              Let&apos;s Work
-            </Link>
-            <svg
-              className="header-doodle-arrow"
-              viewBox="0 0 46 38"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M6 34 C12 24, 10 18, 22 20 C31 21, 34 12, 34 4 M29 9 L34 3 L40 9"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+          <Link className="header-cta" to="/contact">
+            Let&apos;s Work
+          </Link>
 
           <button
             className="mobile-menu-button"

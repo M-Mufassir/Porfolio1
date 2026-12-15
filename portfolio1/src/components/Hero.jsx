@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion as Motion } from 'motion/react'
-import { ArrowRight, ArrowUpRight, Cpu, Download } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Download } from 'lucide-react'
 import { ElectronicsStageFX } from './ElectronicsStageFX'
 import { ScrambleText, SplitText } from './TextAnimations'
 
 /**
- * Full-bleed unboxed Hero featuring:
- * - Pure Electronics, Robotics & Embedded Systems PCB/Oscilloscope FX (ZERO circular/round shapes behind portrait)
- * - Dual-layer solid+stroke giant overlay text: "EMBEDDED SYSTEMS" & "ROBOTICS ENTHUSIAST"
- * - Two vibrant signature colourings (Electric Cyan + Coral-Amber) with animated glow & pointer parallax
+ * Full-bleed Midnight Navy Hero Stage featuring:
+ * - Pure Electronics, Robotics & Embedded Systems PCB/Oscilloscope FX
+ * - Lowered hand-height dual-layer solid+stroke overlay typography so face & upper torso remain completely clear
+ * - Interactive pointer parallax + full-width tech stack ribbon seam
  */
 export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 })
@@ -18,22 +18,33 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
-    setPointerOffset({ x: nx * 18, y: ny * 10 })
+    setPointerOffset({ x: nx * 16, y: ny * 8 })
   }
 
   const resetPointer = () => setPointerOffset({ x: 0, y: 0 })
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 
   return (
     <section
       className="hero-open-stage"
       id="hero"
+      data-surface="navy"
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
     >
+      <div className="hero-navy-ambient" aria-hidden="true" />
+      <div className="hero-grid-overlay" aria-hidden="true" />
+
       <div className="hero-open-inner">
         {/* Left Column: Open Editorial Typography */}
         <Motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="hero-editorial-col"
@@ -54,7 +65,7 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
           </div>
 
           <h1 className="hero-main-headline">
-            <SplitText text="Embedded Systems" immediate stagger={0.025} />
+            <SplitText text="Embedded Systems" immediate stagger={0.022} />
             <br />
             <span className="hero-headline-dual-1">&amp; Robotics</span>{' '}
             <span className="hero-headline-dual-2">Enthusiast</span>
@@ -69,32 +80,43 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
           <p className="hero-open-summary">{brandProfile.summary}</p>
 
           <div className="hero-open-actions">
-            <Link className="btn-dual-gradient" to="/projects">
+            <button
+              type="button"
+              className="btn-dual-gradient"
+              onClick={() => scrollToSection('projects-hub')}
+            >
               <span>Explore Projects</span>
-              <ArrowUpRight size={17} aria-hidden="true" />
-            </Link>
+              <ArrowDown size={16} aria-hidden="true" />
+            </button>
+
             <a className="btn-outline-clean" href={resumeLink.href} download>
               <Download size={16} aria-hidden="true" />
               <span>Technical CV</span>
             </a>
-            <Link className="btn-text-link" to="/about">
-              <span>About &amp; Stack</span>
+
+            <Link className="btn-text-link" to="/contact">
+              <span>Custom Inquiries</span>
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
         </Motion.div>
 
-        {/* Right Composition: Cutout + Electronics/Robotics FX + Dual-Color Overlay Text */}
-        <div className="hero-visual-col">
-          {/* Pure Electronics/Robotics/Embedded FX Layer (ZERO round circles!) */}
+        {/* Right Composition: Cutout + Electronics FX + Hand-Height Lowered Dual-Color Overlay Text */}
+        <Motion.div
+          initial={{ opacity: 0, scale: 0.96, y: 18 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.72, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="hero-visual-col"
+        >
+          {/* Pure Electronics/Robotics/Embedded FX Layer */}
           <ElectronicsStageFX />
 
-          {/* Layer 1 (BEHIND Cutout): Solid Dual-Tone Giant Typography */}
+          {/* Layer 1 (BEHIND Cutout): Lowered Solid Dual-Tone Typography at Hands Height */}
           <div
             className="dual-type-layer dual-type-back"
             aria-hidden="true"
             style={{
-              transform: `translate3d(${(-pointerOffset.x * 0.45).toFixed(1)}px, ${(-pointerOffset.y * 0.4).toFixed(1)}px, 0)`,
+              transform: `translate3d(${(-pointerOffset.x * 0.4).toFixed(1)}px, ${(-pointerOffset.y * 0.35).toFixed(1)}px, 0)`,
             }}
           >
             <span className="overlay-word-cyan">EMBEDDED</span>
@@ -106,14 +128,14 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
           <div
             className="hero-cutout-stage"
             style={{
-              transform: `translate3d(${pointerOffset.x.toFixed(1)}px, ${(pointerOffset.y * 0.5).toFixed(1)}px, 0)`,
+              transform: `translate3d(${pointerOffset.x.toFixed(1)}px, ${(pointerOffset.y * 0.4).toFixed(1)}px, 0)`,
             }}
           >
             <picture className="hero-cutout-picture">
               <source srcSet="/images/mufassir-cutout.webp" type="image/webp" />
               <img
                 src="/images/mufassir-cutout.png"
-                alt="Mohamed Mufassir — Embedded Systems and Robotics Enthusiast"
+                alt="Mohamed Mufassir — Embedded Systems, Robotics and Software Engineer"
                 className="hero-cutout-portrait"
                 width="1122"
                 height="1402"
@@ -123,29 +145,29 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
             </picture>
           </div>
 
-          {/* Layer 3 (IN FRONT OF Cutout): Dual-Colour Hollow Outline Stroke Text + Animated Sheen */}
+          {/* Layer 3 (IN FRONT OF Cutout): Lowered Hand-Height Hollow Neon Stroke Overlay */}
           <div
             className="dual-type-layer dual-type-front"
             aria-hidden="true"
             style={{
-              transform: `translate3d(${(-pointerOffset.x * 0.45).toFixed(1)}px, ${(-pointerOffset.y * 0.4).toFixed(1)}px, 0)`,
+              transform: `translate3d(${(-pointerOffset.x * 0.4).toFixed(1)}px, ${(-pointerOffset.y * 0.35).toFixed(1)}px, 0)`,
             }}
           >
             <span className="stroke-word-cyan">EMBEDDED</span>
             <span className="stroke-word-coral">ROBOTICS</span>
             <span className="stroke-word-dual">ENTHUSIAST</span>
           </div>
-        </div>
+        </Motion.div>
       </div>
 
-      {/* Angular Hardware Seam Divider (Replacing Circular Stamp) */}
+      {/* Hardware Telemetry Seam Divider */}
       <div className="hero-telemetry-seam" aria-hidden="true">
         <span className="seam-node" />
-        <span className="seam-code">EMBEDDED SYSTEMS • ROBOTICS • TELECOM</span>
+        <span className="seam-code">EMBEDDED SYSTEMS • ROBOTICS • IOT • SOFTWARE</span>
         <span className="seam-node coral" />
       </div>
 
-      {/* Full-Width Open Tech Stack Ribbon bounded by crisp 1px hairlines */}
+      {/* Full-Width Open Tech Stack Ribbon */}
       <div className="tech-ribbon-band" aria-label="Core engineering technologies">
         <div className="tech-ribbon-track">
           {[...techRibbonItems, ...techRibbonItems].map((item, idx) => (
@@ -154,6 +176,19 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
             </span>
           ))}
         </div>
+      </div>
+
+      {/* Quick scroll nudge */}
+      <div className="hero-scroll-cue-row">
+        <button
+          type="button"
+          className="hero-scroll-cue-btn"
+          onClick={() => scrollToSection('about')}
+          aria-label="Scroll down to About section"
+        >
+          <span>Scroll to explore layers</span>
+          <ArrowUpRight size={13} className="cue-arrow" aria-hidden="true" />
+        </button>
       </div>
     </section>
   )

@@ -6,11 +6,12 @@ import {
   Cpu,
   Download,
   FolderGit2,
+  Globe,
   Home,
+  Layers,
   Mail,
   Moon,
   Search,
-  Sun,
   User,
   X,
 } from 'lucide-react'
@@ -55,11 +56,11 @@ export function CommandMenu({
       className="cmdk-dialog"
     >
       <div className="cmdk-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
-      <div className="cmdk-surface">
+      <div className="cmdk-surface" data-surface="navy">
         <div className="cmdk-input-wrap">
           <Search size={17} className="cmdk-search-icon" aria-hidden="true" />
           <Command.Input
-            placeholder="Navigate to a page, engineered system, or action..."
+            placeholder="Jump to a page, live website, hardware project, or action..."
             className="cmdk-input"
           />
           <button
@@ -86,19 +87,19 @@ export function CommandMenu({
                 {item.label === 'Home' && <Home size={15} />}
                 {item.label === 'About' && <User size={15} />}
                 {item.label === 'Projects' && <FolderGit2 size={15} />}
-                {(item.label === 'Robotics' || item.label === 'Freelance') && <Cpu size={15} />}
+                {(item.label === 'Robotics' || item.label === 'Services') && <Cpu size={15} />}
                 {item.label === 'Experience' && <Briefcase size={15} />}
                 {item.label === 'Contact' && <Mail size={15} />}
-                <span>Open {item.label} Page</span>
+                <span>Open {item.label}</span>
               </Command.Item>
             ))}
           </Command.Group>
 
-          <Command.Group heading="Engineered Systems" className="cmdk-group">
+          <Command.Group heading="Projects (Software & Hardware)" className="cmdk-group">
             {projectCards.map((project) => (
               <Command.Item
                 key={project.slug}
-                value={`${project.title} ${project.domainLabel} ${project.stack.join(' ')}`}
+                value={`${project.title} ${project.category} ${project.domainLabel} ${project.stack.join(' ')}`}
                 onSelect={() => {
                   setOpen(false)
                   onSelectProject?.(null)
@@ -106,10 +107,10 @@ export function CommandMenu({
                 }}
                 className="cmdk-item"
               >
-                <Cpu size={15} />
+                {project.category === 'software' ? <Globe size={15} /> : <Cpu size={15} />}
                 <div className="cmdk-item-col">
                   <span>{project.title}</span>
-                  <small>{project.domainLabel} • {project.type}</small>
+                  <small>{project.category.toUpperCase()} • {project.domainLabel}</small>
                 </div>
               </Command.Item>
             ))}
@@ -146,15 +147,17 @@ export function CommandMenu({
             )}
 
             <Command.Item
-              value="toggle dark light theme mode"
+              value="toggle dark layered navy ash theme mode"
               onSelect={() => {
                 toggleTheme()
                 setOpen(false)
               }}
               className="cmdk-item"
             >
-              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
-              <span>Switch to {theme === 'dark' ? 'Light' : 'Dark'} Mode</span>
+              {theme === 'dark' ? <Layers size={15} /> : <Moon size={15} />}
+              <span>
+                Switch to {theme === 'dark' ? 'Layered Navy & Ash Mode' : 'Deep Navy Dark Mode'}
+              </span>
             </Command.Item>
           </Command.Group>
         </Command.List>

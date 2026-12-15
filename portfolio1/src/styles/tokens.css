@@ -1,6 +1,7 @@
 /* ==========================================================================
-   DESIGN TOKENS & DUAL-THEME ENGINE
-   Open Cosmic Obsidian (Dark) + Alabaster Editorial (Light)
+   DESIGN TOKENS & TWO-LAYERED ARCHITECTURAL SURFACE ENGINE
+   Default Mode ("layered"): Midnight Navy ↔ Pure White ↔ Architectural Ash
+   Dark Mode ("dark"):       Deep Obsidian Navy ↔ Elevated Slate-Navy
    ========================================================================== */
 
 :root {
@@ -9,93 +10,221 @@
   --font-sans: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Consolas', monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
-  --transition-fast: 0.16s cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 
-/* --------------------------------------------------------------------------
-   DARK THEME (Default — Deep Cosmic Obsidian w/ Indigo, Cyan & Coral Glows)
-   -------------------------------------------------------------------------- */
-:root[data-theme='dark'],
-:root:not([data-theme='light']) {
-  color-scheme: dark;
-
-  --bg-app: #070a12;
-  --bg-elevated: #0d1220;
-  --bg-hover: rgba(255, 255, 255, 0.035);
-  --bg-glass: rgba(7, 10, 18, 0.78);
-  --bg-glass-subtle: rgba(255, 255, 255, 0.045);
-
-  --bg-mesh-1: radial-gradient(circle at 75% 24%, rgba(79, 70, 229, 0.22) 0%, transparent 48%);
-  --bg-mesh-2: radial-gradient(circle at 20% 70%, rgba(56, 189, 248, 0.1) 0%, transparent 48%);
+  /* Global defaults (Navy Anchor) */
+  --bg-app: #071226;
+  --bg-elevated: #0d1d38;
+  --bg-hover: rgba(56, 189, 248, 0.08);
+  --bg-glass: rgba(7, 18, 38, 0.82);
+  --bg-glass-light: rgba(255, 255, 255, 0.88);
+  --bg-glass-subtle: rgba(255, 255, 255, 0.05);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
-  --text-muted: #7c8aa1;
-  --text-inverse: #070a12;
+  --text-muted: #8ea2be;
+  --text-inverse: #071226;
 
-  --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --hairline: rgba(148, 179, 219, 0.16);
+  --hairline-strong: rgba(148, 179, 219, 0.32);
+  --border-strong: rgba(148, 179, 219, 0.32);
 
   --accent-primary: #38bdf8;
   --accent-primary-hover: #7dd3fc;
-  --accent-primary-subtle: rgba(56, 189, 248, 0.12);
+  --accent-primary-subtle: rgba(56, 189, 248, 0.14);
   --accent-secondary: #f97316;
+  --accent-secondary-subtle: rgba(249, 115, 22, 0.14);
   --accent-violet: #6366f1;
-  --accent-emerald: #34d399;
+  --accent-emerald: #10b981;
 
-  --stroke-text: rgba(248, 250, 252, 0.38);
-  --ghost-text: rgba(248, 250, 252, 0.08);
-  --grid-line: rgba(148, 163, 184, 0.038);
+  --stroke-text: rgba(248, 250, 252, 0.44);
+  --ghost-text: rgba(248, 250, 252, 0.07);
+  --grid-line: rgba(148, 179, 219, 0.055);
 
   --status-available: #34d399;
   --status-available-glow: rgba(52, 211, 153, 0.36);
 
-  --shadow-modal: 0 28px 65px rgba(0, 0, 0, 0.75);
+  --shadow-modal: 0 28px 65px rgba(2, 6, 18, 0.72);
+  --surface-shadow: 0 20px 50px rgba(3, 8, 22, 0.42);
 }
 
-/* --------------------------------------------------------------------------
-   LIGHT THEME (Alabaster Editorial Studio — Ref 3 Qurifolio Contrast)
-   -------------------------------------------------------------------------- */
-:root[data-theme='light'] {
+/* ==========================================================================
+   SURFACE LAYER 1: DEEP MIDNIGHT NAVY (Active in BOTH themes!)
+   Hero, Journey & Technical Matrix, Subpage Banners, Footer
+   ========================================================================== */
+[data-surface='navy'] {
+  color-scheme: dark;
+  --surface-bg: #071226;
+  --surface-bg-end: #0b1c38;
+  --surface-card: rgba(14, 30, 58, 0.76);
+  --surface-card-solid: #0e1e3a;
+  --surface-card-hover: rgba(22, 45, 84, 0.9);
+  --surface-subtle: rgba(255, 255, 255, 0.055);
+  --bg-hover: rgba(56, 189, 248, 0.09);
+  --bg-elevated: #0e1e3a;
+  --bg-glass-subtle: rgba(255, 255, 255, 0.055);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8ea3c1;
+  --text-inverse: #071226;
+
+  --hairline: rgba(148, 179, 219, 0.16);
+  --hairline-strong: rgba(148, 179, 219, 0.34);
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-subtle: rgba(56, 189, 248, 0.15);
+  --accent-secondary: #f97316;
+  --accent-secondary-subtle: rgba(249, 115, 22, 0.16);
+  --accent-emerald: #34d399;
+
+  --grid-line: rgba(148, 179, 219, 0.055);
+  --surface-shadow: 0 22px 52px rgba(2, 8, 20, 0.45);
+}
+
+/* ==========================================================================
+   SURFACE LAYER 2: CRISP STUDIO PURE WHITE (Default "layered" theme)
+   About Me, Custom Engineering Services & Opportunities
+   ========================================================================== */
+:root[data-theme='layered'] [data-surface='white'],
+:root:not([data-theme='dark']) [data-surface='white'] {
   color-scheme: light;
+  --surface-bg: #ffffff;
+  --surface-bg-end: #f7f9fc;
+  --surface-card: #f8fafd;
+  --surface-card-solid: #ffffff;
+  --surface-card-hover: #f1f5fa;
+  --surface-subtle: rgba(10, 22, 40, 0.045);
+  --bg-hover: rgba(2, 132, 199, 0.06);
+  --bg-elevated: #ffffff;
+  --bg-glass-subtle: rgba(10, 22, 40, 0.04);
 
-  --bg-app: #f5f3ef;
-  --bg-elevated: #ece9e2;
-  --bg-hover: rgba(17, 19, 24, 0.035);
-  --bg-glass: rgba(245, 243, 239, 0.85);
-  --bg-glass-subtle: rgba(17, 19, 24, 0.04);
+  --text-primary: #0a1628;
+  --text-secondary: #334155;
+  --text-muted: #5d6f86;
+  --text-inverse: #ffffff;
 
-  --bg-mesh-1: radial-gradient(circle at 75% 24%, rgba(79, 70, 229, 0.08) 0%, transparent 48%);
-  --bg-mesh-2: radial-gradient(circle at 20% 70%, rgba(234, 88, 12, 0.07) 0%, transparent 46%);
+  --hairline: rgba(15, 23, 42, 0.1);
+  --hairline-strong: rgba(15, 23, 42, 0.22);
 
-  --text-primary: #111318;
-  --text-secondary: #374151;
-  --text-muted: #6b7280;
-  --text-inverse: #f5f3ef;
-
-  --hairline: rgba(17, 19, 24, 0.11);
-  --hairline-strong: rgba(17, 19, 24, 0.28);
-
-  --accent-primary: #4338ca;
-  --accent-primary-hover: #3730a3;
-  --accent-primary-subtle: rgba(67, 56, 202, 0.09);
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-subtle: rgba(2, 132, 199, 0.1);
   --accent-secondary: #ea580c;
-  --accent-violet: #4f46e5;
+  --accent-secondary-subtle: rgba(234, 88, 12, 0.1);
   --accent-emerald: #059669;
 
-  --stroke-text: rgba(17, 19, 24, 0.42);
-  --ghost-text: rgba(17, 19, 24, 0.06);
-  --grid-line: rgba(17, 19, 24, 0.045);
+  --grid-line: rgba(15, 23, 42, 0.04);
+  --surface-shadow: 0 18px 42px rgba(10, 22, 40, 0.075);
+}
 
-  --status-available: #059669;
-  --status-available-glow: rgba(5, 150, 105, 0.25);
+/* ==========================================================================
+   SURFACE LAYER 3: COOL ARCHITECTURAL ASH (Default "layered" theme)
+   Projects Hub (Software & Hardware Split), Direct Inquiries & Contact
+   ========================================================================== */
+:root[data-theme='layered'] [data-surface='ash'],
+:root:not([data-theme='dark']) [data-surface='ash'] {
+  color-scheme: light;
+  --surface-bg: #e9edf3;
+  --surface-bg-end: #e2e7ef;
+  --surface-card: #ffffff;
+  --surface-card-solid: #ffffff;
+  --surface-card-hover: #f8fafd;
+  --surface-subtle: rgba(10, 22, 40, 0.06);
+  --bg-hover: rgba(2, 132, 199, 0.07);
+  --bg-elevated: #ffffff;
+  --bg-glass-subtle: rgba(255, 255, 255, 0.72);
 
-  --shadow-modal: 0 24px 55px rgba(17, 19, 24, 0.18);
+  --text-primary: #0a1628;
+  --text-secondary: #2d3d52;
+  --text-muted: #53657d;
+  --text-inverse: #ffffff;
+
+  --hairline: rgba(15, 23, 42, 0.11);
+  --hairline-strong: rgba(15, 23, 42, 0.24);
+
+  --accent-primary: #0284c7;
+  --accent-primary-hover: #0369a1;
+  --accent-primary-subtle: rgba(2, 132, 199, 0.11);
+  --accent-secondary: #ea580c;
+  --accent-secondary-subtle: rgba(234, 88, 12, 0.11);
+  --accent-emerald: #059669;
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --surface-shadow: 0 20px 44px rgba(10, 22, 40, 0.095);
+}
+
+/* ==========================================================================
+   DARK THEME TOGGLE ("dark"): DUAL-TONE SLATE NAVY ALTERNATION
+   Deep Midnight Navy (#071226) ↔ Elevated Slate-Blue (#0f2340 / #0c1b33)
+   ========================================================================== */
+:root[data-theme='dark'] [data-surface='white'] {
+  color-scheme: dark;
+  --surface-bg: #102340;
+  --surface-bg-end: #12284a;
+  --surface-card: rgba(8, 20, 40, 0.72);
+  --surface-card-solid: #0a1830;
+  --surface-card-hover: rgba(14, 34, 66, 0.92);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(56, 189, 248, 0.09);
+  --bg-elevated: #0c1b34;
+  --bg-glass-subtle: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #93a8c7;
+  --text-inverse: #071226;
+
+  --hairline: rgba(148, 179, 219, 0.17);
+  --hairline-strong: rgba(148, 179, 219, 0.34);
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-subtle: rgba(56, 189, 248, 0.15);
+  --accent-secondary: #f97316;
+  --accent-secondary-subtle: rgba(249, 115, 22, 0.16);
+  --accent-emerald: #34d399;
+
+  --grid-line: rgba(148, 179, 219, 0.06);
+  --surface-shadow: 0 22px 52px rgba(2, 8, 20, 0.5);
+}
+
+:root[data-theme='dark'] [data-surface='ash'] {
+  color-scheme: dark;
+  --surface-bg: #0c192f;
+  --surface-bg-end: #10213d;
+  --surface-card: rgba(18, 37, 68, 0.78);
+  --surface-card-solid: #122544;
+  --surface-card-hover: rgba(26, 51, 92, 0.92);
+  --surface-subtle: rgba(255, 255, 255, 0.055);
+  --bg-hover: rgba(56, 189, 248, 0.09);
+  --bg-elevated: #122544;
+  --bg-glass-subtle: rgba(255, 255, 255, 0.06);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8ea3c1;
+  --text-inverse: #071226;
+
+  --hairline: rgba(148, 179, 219, 0.16);
+  --hairline-strong: rgba(148, 179, 219, 0.32);
+
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
+  --accent-primary-subtle: rgba(56, 189, 248, 0.15);
+  --accent-secondary: #f97316;
+  --accent-secondary-subtle: rgba(249, 115, 22, 0.16);
+  --accent-emerald: #34d399;
+
+  --grid-line: rgba(148, 179, 219, 0.055);
+  --surface-shadow: 0 22px 52px rgba(2, 8, 20, 0.48);
 }

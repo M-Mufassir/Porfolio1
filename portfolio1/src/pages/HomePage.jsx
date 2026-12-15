@@ -1,20 +1,49 @@
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { motion as Motion } from 'motion/react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Hero, PageSEO, WorkTogether } from '../components'
+import {
+  About,
+  Contact,
+  Hero,
+  JourneyAndSkills,
+  LayeredSection,
+  PageSEO,
+  Projects,
+  ServicesAndOpportunities,
+} from '../components'
 
+/**
+ * Full-Setup Two-Layered Landing Home Page:
+ * Band 1: Deep Midnight Navy   -> Hero (Lowered hand-height overlay + Electronics FX + Tech Ribbon)
+ * Band 2: Pure Studio White    -> About Me Biography, Profile Facts, Metrics & 4 Pillars
+ * Band 3: Architectural Ash    -> Projects Showcase (Software & Live Websites vs Hardware & Robotics)
+ * Band 4: Deep Midnight Navy   -> Engineering Journey Timeline + Technical Stack Meters
+ * Band 5: Pure Studio White    -> Custom Services (Software, Hardware, IoT, Robotics) + Open Opportunities
+ * Band 6: Architectural Ash    -> Direct Inquiries Form & Contact Channels
+ * Band 7: Deep Midnight Navy   -> Footer
+ */
 export function HomePage({
   brandProfile,
   heroRoles,
   techRibbonItems,
   resumeLink,
+  aboutHighlights,
+  inlineMetrics,
+  education,
+  educationMilestones,
+  experiences,
+  skillSections,
+  interestAreas,
   projectCards,
+  selectedProject,
+  setSelectedProject,
   freelanceTracks,
+  opportunityCards,
+  inquiryTopics,
   contactLinks,
   onCopyContact,
   copiedValue,
 }) {
-  const spotlightSystems = projectCards.slice(0, 3)
+  const [selectedInquiryTopic, setSelectedInquiryTopic] = useState(null)
 
   return (
     <Motion.div
@@ -22,14 +51,16 @@ export function HomePage({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.28 }}
-      className="page-transition-wrap"
+      className="home-layered-flow"
     >
       <PageSEO
-        title="Mohamed Mufassir | Embedded Systems, Robotics & Software Engineer"
-        description="Portfolio of Mohamed Mufassir (MUFASSIR.dev) — Embedded Systems & Robotics Enthusiast, Computer Systems Engineering undergraduate at SLIIT & Co-Founder of TechTitude Labs. Available for Software, IoT, Embedded & Robotics projects."
+        title="Mohamed Mufassir | Embedded Systems, Robotics, IoT & Software Engineer"
+        description="Portfolio of Mohamed Mufassir (MUFASSIR.dev) — Embedded Systems & Robotics Enthusiast, Computer Systems Engineering undergraduate at SLIIT & Co-Founder of TechTitude Labs. Live client websites, IoT, Embedded & Robotics builds."
         path="/"
-        keywords="Mohamed Mufassir, MUFASSIR.dev, Embedded Systems, Autonomous Robotics, TechTitude Labs, SLIIT, Freelance Software IoT Robotics Sri Lanka"
+        keywords="Mohamed Mufassir, MUFASSIR.dev, Embedded Systems, Autonomous Robotics, TechTitude Labs, SLIIT, Freelance Software IoT Robotics Sri Lanka, Study Universe SL, M4R Constructions, Zahara Flora"
       />
+
+      {/* LAYER 1: DEEP MIDNIGHT NAVY — HERO STAGE */}
       <Hero
         brandProfile={brandProfile}
         heroRoles={heroRoles}
@@ -37,81 +68,96 @@ export function HomePage({
         resumeLink={resumeLink}
       />
 
-      {/* Selected Engineering Highlights — Real indexable links into dedicated project pages */}
-      <section className="section-open home-preview-section">
-        <div className="home-preview-header">
-          <div>
-            <span className="section-eyebrow">Featured Hardware &amp; Systems</span>
-            <h2 className="home-preview-title">Selected Engineering Highlights</h2>
-          </div>
-          <Link to="/projects" className="btn-outline-clean">
-            <span>View All {projectCards.length} Systems</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        </div>
+      {/* LAYER 2: PURE STUDIO WHITE — ABOUT ME & CORE CAPABILITIES */}
+      <LayeredSection
+        id="about"
+        surface="white"
+        prevSurface="navy"
+        transition="bevel"
+        sectionTag="01 // ABOUT & BIOGRAPHY"
+      >
+        <About
+          aboutHighlights={aboutHighlights}
+          inlineMetrics={inlineMetrics}
+          education={education}
+          brandProfile={brandProfile}
+          resumeLink={resumeLink}
+          compact
+        />
+      </LayeredSection>
 
-        <div className="home-highlights-ledger">
-          {spotlightSystems.map((project, idx) => (
-            <Link
-              key={project.slug}
-              to={`/projects/${project.slug}`}
-              className="project-index-row home-highlight-row"
-            >
-              <span className="index-num">{String(idx + 1).padStart(2, '0')}</span>
-              <div className="index-main">
-                <div className="index-meta">
-                  <span>{project.domainLabel}</span>
-                  <span>•</span>
-                  <span>{project.type}</span>
-                </div>
-                <h3 className="index-title">{project.title}</h3>
-                <span className="index-stack-inline">{project.stack.slice(0, 4).join('  /  ')}</span>
-              </div>
-              <span className="index-arrow-circle" aria-hidden="true">
-                <ArrowUpRight size={17} />
-              </span>
-            </Link>
-          ))}
-        </div>
+      {/* LAYER 3: ARCHITECTURAL ASH — PROJECTS HUB (SOFTWARE & WEBSITES vs HARDWARE & ROBOTICS) */}
+      <LayeredSection
+        id="projects"
+        surface="ash"
+        prevSurface="white"
+        transition="step"
+        sectionTag="02 // SOFTWARE & HARDWARE SHOWCASE"
+      >
+        <Projects
+          projectCards={projectCards}
+          selectedProject={selectedProject}
+          setSelectedProject={setSelectedProject}
+          defaultCategory="software"
+          headingEyebrow="Featured Works & Live Previews"
+          headingTitle="Software Websites & Hardware Systems"
+          headingSubtitle="Switch cleanly between live client websites & software applications or bare-metal hardware, robotics, embedded firmware & IoT builds."
+          showArchiveCta
+        />
+      </LayeredSection>
 
-        {/* Clean Multi-Page Route Strip */}
-        <div className="home-route-strip">
-          <Link to="/robotics" className="home-route-link">
-            <span className="route-num">01</span>
-            <div>
-              <strong>Robotics &amp; Embedded Learnings</strong>
-              <small>PID motor control, AVR assembly &amp; ESP32 notes</small>
-            </div>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+      {/* LAYER 4: DEEP MIDNIGHT NAVY — ENGINEERING JOURNEY & TECHNICAL STACK */}
+      <LayeredSection
+        id="journey-band"
+        surface="navy"
+        prevSurface="ash"
+        transition="curve"
+        sectionTag="03 // JOURNEY & TECHNICAL STACK"
+      >
+        <JourneyAndSkills
+          educationMilestones={educationMilestones}
+          experiences={experiences}
+          skillSections={skillSections}
+          interestAreas={interestAreas}
+          resumeLink={resumeLink}
+        />
+      </LayeredSection>
 
-          <Link to="/freelance" className="home-route-link">
-            <span className="route-num">02</span>
-            <div>
-              <strong>Freelance Engineering Services</strong>
-              <small>Software, IoT, Embedded &amp; Robotics builds</small>
-            </div>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
+      {/* LAYER 5: PURE STUDIO WHITE — CUSTOM SERVICES & OPPORTUNITIES FOR ME */}
+      <LayeredSection
+        id="services-band"
+        surface="white"
+        prevSurface="navy"
+        transition="bevel"
+        sectionTag="04 // CUSTOM SERVICES & OPPORTUNITIES"
+      >
+        <ServicesAndOpportunities
+          freelanceTracks={freelanceTracks}
+          opportunityCards={opportunityCards}
+          onSelectTopic={setSelectedInquiryTopic}
+        />
+      </LayeredSection>
 
-          <Link to="/experience" className="home-route-link">
-            <span className="route-num">03</span>
-            <div>
-              <strong>Career &amp; TechTitude Labs</strong>
-              <small>Telecom fiber, hardware R&amp;D &amp; CV</small>
-            </div>
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* Let's Work Together — Freelance Focus & Direct Phones / Gmail */}
-      <WorkTogether
-        freelanceTracks={freelanceTracks}
-        contactLinks={contactLinks}
-        onCopyContact={onCopyContact}
-        copiedValue={copiedValue}
-      />
+      {/* LAYER 6: ARCHITECTURAL ASH — DIRECT INQUIRIES & CONTACT */}
+      <LayeredSection
+        id="inquiries"
+        surface="ash"
+        prevSurface="white"
+        transition="sweep"
+        sectionTag="05 // INQUIRIES & DIRECT CONTACT"
+      >
+        <Contact
+          contactLinks={contactLinks}
+          inquiryTopics={inquiryTopics}
+          freelanceTracks={freelanceTracks}
+          brandProfile={brandProfile}
+          onCopyContact={onCopyContact}
+          copiedValue={copiedValue}
+          selectedTopicOverride={selectedInquiryTopic}
+          onTopicChange={setSelectedInquiryTopic}
+          showScopeStrip={false}
+        />
+      </LayeredSection>
     </Motion.div>
   )
 }
