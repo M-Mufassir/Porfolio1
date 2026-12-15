@@ -323,7 +323,7 @@ export function Projects({
                     <img
                       src={project.images?.[0] || '/images/projects/default.png'}
                       alt={project.title}
-                      loading="lazy"
+                      decoding="async"
                       className={`card-thumb-img ${isSoftware ? 'is-web-shot' : 'is-hw-shot'}`}
                       onError={(e) => {
                         e.target.src = '/images/projects/default.png'

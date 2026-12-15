@@ -34,6 +34,7 @@ import {
   Header,
   MagneticCursor,
   MobileBottomDock,
+  Preloader,
 } from './components'
 import {
   AboutPage,
@@ -56,6 +57,7 @@ function App() {
   const [selectedProject, setSelectedProject] = useState(null)
   const [commandOpen, setCommandOpen] = useState(false)
   const [copiedInfo, setCopiedInfo] = useState(null)
+  const [assetsReady, setAssetsReady] = useState(false)
   const location = useLocation()
   const lenisRef = useRef(null)
 
@@ -118,15 +120,15 @@ function App() {
     }
   }, [])
 
-  // Pause Lenis while a modal or command dialog is open
+  // Pause Lenis while preloader, modal, or command dialog is active
   useEffect(() => {
     if (!lenisRef.current) return
-    if (selectedProject || commandOpen) {
+    if (!assetsReady || selectedProject || commandOpen) {
       lenisRef.current.stop()
     } else {
       lenisRef.current.start()
     }
-  }, [selectedProject, commandOpen])
+  }, [assetsReady, selectedProject, commandOpen])
 
   // Reset scroll position to top cleanly on every route navigation
   useEffect(() => {
@@ -163,6 +165,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <Preloader onReady={() => setAssetsReady(true)} />
       <MagneticCursor />
 
       <Header

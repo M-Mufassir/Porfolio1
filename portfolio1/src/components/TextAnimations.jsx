@@ -35,10 +35,12 @@ export function SplitText({
         y: 0,
         opacity: 1,
         rotateX: 0,
-        duration: 0.7,
+        duration: 0.62,
         stagger,
         delay,
         ease: 'power3.out',
+        force3D: true,
+        clearProps: 'transform,willChange',
       }
 
       gsap.set(items, { y: 28, opacity: 0, rotateX: -25 })

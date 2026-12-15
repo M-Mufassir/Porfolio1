@@ -1,4 +1,5 @@
 export { Header } from './Header'
+export { Preloader } from './Preloader'
 export { Hero } from './Hero'
 export { ElectronicsStageFX } from './ElectronicsStageFX'
 export { LayeredSection } from './LayeredSection'

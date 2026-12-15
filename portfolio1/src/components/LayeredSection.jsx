@@ -9,11 +9,10 @@ const SEAM_PATHS = {
 }
 
 /**
- * Architectural Two-Layered Section Wrapper with Multi-Plane Scroll Choreography:
- * - Outer band seamlessly continues the PREVIOUS layer's background color
- * - Inner architectural sheet rises & unfolds edge-to-edge on scroll (scale 0.955 -> 1, top radius 36px -> 0px)
+ * Architectural Two-Layered Section Wrapper (GPU-Composited 60fps+):
+ * - Smoothly elevates each incoming color band with pure transform/opacity (zero border-radius repaints!)
  * - Real-time SVG pathLength neon trace draws along the architectural crest as you scroll in
- * - Parallax blueprint micro-grid + kinetic layer coordinate bar
+ * - Scroll-synced luminous circuit trace bar & subtle blueprint grid parallax
  */
 export function LayeredSection({
   id,
@@ -28,7 +27,7 @@ export function LayeredSection({
 
   const { scrollYProgress: enterProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'start 0.14'],
+    offset: ['start end', 'start 0.18'],
   })
 
   const { scrollYProgress: travelProgress } = useScroll({
@@ -37,20 +36,18 @@ export function LayeredSection({
   })
 
   const smoothEnter = useSpring(enterProgress, {
-    stiffness: 125,
-    damping: 26,
+    stiffness: 150,
+    damping: 28,
     restDelta: 0.001,
   })
 
-  const sheetScale = useTransform(smoothEnter, [0, 1], [0.955, 1])
-  const sheetRadius = useTransform(smoothEnter, [0, 0.82, 1], [38, 12, 0])
-  const sheetY = useTransform(smoothEnter, [0, 1], [24, 0])
-  const contentY = useTransform(smoothEnter, [0, 1], [48, 0])
-  const contentOpacity = useTransform(smoothEnter, [0, 0.45, 1], [0.42, 0.92, 1])
+  const sheetY = useTransform(smoothEnter, [0, 1], [32, 0])
+  const contentY = useTransform(smoothEnter, [0, 1], [28, 0])
+  const contentOpacity = useTransform(smoothEnter, [0, 0.35, 1], [0.55, 0.94, 1])
   const traceScaleX = useTransform(smoothEnter, [0, 1], [0.05, 1])
-  const seamPathLength = useTransform(smoothEnter, [0.05, 0.96], [0, 1])
-  const tagX = useTransform(smoothEnter, [0, 1], [-18, 0])
-  const gridParallaxY = useTransform(travelProgress, [0, 1], [-30, 30])
+  const seamPathLength = useTransform(smoothEnter, [0.05, 0.95], [0, 1])
+  const tagX = useTransform(smoothEnter, [0, 1], [-14, 0])
+  const gridParallaxY = useTransform(travelProgress, [0, 1], [-22, 22])
 
   const contourPath = SEAM_PATHS[transition] || SEAM_PATHS.bevel
 
@@ -62,15 +59,9 @@ export function LayeredSection({
       data-prev-surface={prevSurface}
       className={`layer-band layer-band--${surface} ${className}`}
     >
-      {/* Unfolding Architectural Sheet Rising Smoothly Over the Previous Layer */}
       <Motion.div
         className="layer-unfold-sheet"
-        style={{
-          scale: sheetScale,
-          y: sheetY,
-          borderTopLeftRadius: sheetRadius,
-          borderTopRightRadius: sheetRadius,
-        }}
+        style={{ y: sheetY }}
       >
         {/* Luminous Scroll-Drawn Contour Line along Top Crest */}
         {transition !== 'none' && (
