@@ -33,6 +33,7 @@ import {
   Footer,
   Header,
   MagneticCursor,
+  MobileBottomDock,
 } from './components'
 import {
   AboutPage,
@@ -157,6 +158,7 @@ function App() {
     contactLinks,
     onCopyContact: handleCopyContact,
     copiedValue: copiedInfo?.value,
+    theme,
   }
 
   return (
@@ -259,6 +261,12 @@ function App() {
       </main>
 
       <Footer brandProfile={brandProfile} navigationItems={navigationItems} />
+
+      <MobileBottomDock
+        theme={theme}
+        toggleTheme={toggleTheme}
+        resumeLink={resumeLink}
+      />
 
       <CommandMenu
         open={commandOpen}

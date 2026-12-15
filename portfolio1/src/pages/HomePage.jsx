@@ -8,6 +8,7 @@ import {
   LayeredSection,
   PageSEO,
   Projects,
+  ScrollLayerRail,
   ServicesAndOpportunities,
 } from '../components'
 
@@ -42,6 +43,7 @@ export function HomePage({
   contactLinks,
   onCopyContact,
   copiedValue,
+  theme,
 }) {
   const [selectedInquiryTopic, setSelectedInquiryTopic] = useState(null)
 
@@ -53,6 +55,7 @@ export function HomePage({
       transition={{ duration: 0.28 }}
       className="home-layered-flow"
     >
+      <ScrollLayerRail theme={theme} />
       <PageSEO
         title="Mohamed Mufassir | Embedded Systems, Robotics, IoT & Software Engineer"
         description="Portfolio of Mohamed Mufassir (MUFASSIR.dev) — Embedded Systems & Robotics Enthusiast, Computer Systems Engineering undergraduate at SLIIT & Co-Founder of TechTitude Labs. Live client websites, IoT, Embedded & Robotics builds."

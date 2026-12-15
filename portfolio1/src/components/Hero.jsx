@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion as Motion } from 'motion/react'
+import { motion as Motion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Cpu, Download } from 'lucide-react'
 import { ElectronicsStageFX } from './ElectronicsStageFX'
 import { ScrambleText, SplitText } from './TextAnimations'
@@ -8,11 +8,21 @@ import { ScrambleText, SplitText } from './TextAnimations'
 /**
  * Full-bleed Midnight Navy Hero Stage featuring:
  * - Pure Electronics, Robotics & Embedded Systems PCB/Oscilloscope FX
- * - Lowered hand-height dual-layer solid+stroke overlay typography so face & upper torso remain completely clear
- * - Interactive pointer parallax + full-width tech stack ribbon seam
+ * - Lowered hand-height dual-layer solid+stroke overlay typography so face & upper torso stay clear
+ * - Interactive pointer parallax + smooth scroll-exit depth recession into Layer 2
  */
 export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
   const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 })
+  const heroRef = useRef(null)
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  })
+
+  const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, -52])
+  const visualParallaxY = useTransform(scrollYProgress, [0, 1], [0, 38])
+  const heroFadeOpacity = useTransform(scrollYProgress, [0, 0.85, 1], [1, 0.9, 0.68])
 
   const handlePointerMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -32,6 +42,7 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
 
   return (
     <section
+      ref={heroRef}
       className="hero-open-stage"
       id="hero"
       data-surface="navy"
@@ -41,12 +52,13 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
       <div className="hero-navy-ambient" aria-hidden="true" />
       <div className="hero-grid-overlay" aria-hidden="true" />
 
-      <div className="hero-open-inner">
-        {/* Left Column: Open Editorial Typography */}
+      <Motion.div className="hero-open-inner" style={{ opacity: heroFadeOpacity }}>
+        {/* Left Column: Open Editorial Typography with Scroll Parallax */}
         <Motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: copyParallaxY }}
           className="hero-editorial-col"
         >
           <div className="hero-status-line">
@@ -101,14 +113,14 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
           </div>
         </Motion.div>
 
-        {/* Right Composition: Cutout + Electronics FX + Hand-Height Lowered Dual-Color Overlay Text */}
+        {/* Right Composition: Cutout + Electronics FX + Hand-Height Lowered Dual-Color Overlay */}
         <Motion.div
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.72, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          style={{ y: visualParallaxY }}
           className="hero-visual-col"
         >
-          {/* Pure Electronics/Robotics/Embedded FX Layer */}
           <ElectronicsStageFX />
 
           {/* Layer 1 (BEHIND Cutout): Lowered Solid Dual-Tone Typography at Hands Height */}
@@ -158,7 +170,7 @@ export function Hero({ brandProfile, heroRoles, techRibbonItems, resumeLink }) {
             <span className="stroke-word-dual">ENTHUSIAST</span>
           </div>
         </Motion.div>
-      </div>
+      </Motion.div>
 
       {/* Hardware Telemetry Seam Divider */}
       <div className="hero-telemetry-seam" aria-hidden="true">

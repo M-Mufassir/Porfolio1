@@ -1,12 +1,19 @@
 import { useRef } from 'react'
 import { motion as Motion, useScroll, useSpring, useTransform } from 'motion/react'
 
+const SEAM_PATHS = {
+  bevel: 'M0,18 L320,18 L392,2 L1048,2 L1120,18 L1440,18',
+  curve: 'M0,18 Q720,-8 1440,18',
+  step: 'M0,4 L510,4 L572,18 L1440,18',
+  sweep: 'M0,18 L1440,2',
+}
+
 /**
- * Architectural Two-Layered Section Wrapper with Innovative Scroll-Driven Transitions:
- * - Distinct alternating color bands (`navy` | `white` | `ash`)
- * - Precision SVG architectural contour divider (`bevel` | `curve` | `step` | `clean`)
- * - Scroll-driven luminous circuit trace seam that draws smoothly across layer boundaries
- * - Depth-reveal motion that elevates each incoming color band with silky spring physics
+ * Architectural Two-Layered Section Wrapper with Multi-Plane Scroll Choreography:
+ * - Outer band seamlessly continues the PREVIOUS layer's background color
+ * - Inner architectural sheet rises & unfolds edge-to-edge on scroll (scale 0.955 -> 1, top radius 36px -> 0px)
+ * - Real-time SVG pathLength neon trace draws along the architectural crest as you scroll in
+ * - Parallax blueprint micro-grid + kinetic layer coordinate bar
  */
 export function LayeredSection({
   id,
@@ -19,147 +26,109 @@ export function LayeredSection({
 }) {
   const sectionRef = useRef(null)
 
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress: enterProgress } = useScroll({
     target: sectionRef,
-    offset: ['start end', 'start 0.25'],
+    offset: ['start end', 'start 0.14'],
   })
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
+  const { scrollYProgress: travelProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  })
+
+  const smoothEnter = useSpring(enterProgress, {
+    stiffness: 125,
     damping: 26,
     restDelta: 0.001,
   })
 
-  const traceScaleX = useTransform(smoothProgress, [0, 1], [0.06, 1])
-  const contentY = useTransform(smoothProgress, [0, 1], [34, 0])
-  const contentOpacity = useTransform(smoothProgress, [0, 0.65, 1], [0.78, 0.96, 1])
+  const sheetScale = useTransform(smoothEnter, [0, 1], [0.955, 1])
+  const sheetRadius = useTransform(smoothEnter, [0, 0.82, 1], [38, 12, 0])
+  const sheetY = useTransform(smoothEnter, [0, 1], [24, 0])
+  const contentY = useTransform(smoothEnter, [0, 1], [48, 0])
+  const contentOpacity = useTransform(smoothEnter, [0, 0.45, 1], [0.42, 0.92, 1])
+  const traceScaleX = useTransform(smoothEnter, [0, 1], [0.05, 1])
+  const seamPathLength = useTransform(smoothEnter, [0.05, 0.96], [0, 1])
+  const tagX = useTransform(smoothEnter, [0, 1], [-18, 0])
+  const gridParallaxY = useTransform(travelProgress, [0, 1], [-30, 30])
+
+  const contourPath = SEAM_PATHS[transition] || SEAM_PATHS.bevel
 
   return (
     <section
       ref={sectionRef}
       id={id}
       data-surface={surface}
+      data-prev-surface={prevSurface}
       className={`layer-band layer-band--${surface} ${className}`}
     >
-      {/* Top Architectural Transition Seam carving cleanly from previous layer */}
-      {transition !== 'none' && (
-        <div
-          className={`layer-seam layer-seam--${transition}`}
-          data-prev-surface={prevSurface}
-          aria-hidden="true"
-        >
-          {transition === 'bevel' && (
-            <svg
-              className="layer-seam-svg"
-              viewBox="0 0 1440 72"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,72 L0,52 L340,52 L404,12 L1036,12 L1100,52 L1440,52 L1440,72 Z"
-                fill="var(--surface-bg)"
-              />
-              <path
-                d="M0,52 L340,52 L404,12 L1036,12 L1100,52 L1440,52"
-                fill="none"
-                stroke="var(--accent-primary)"
-                strokeOpacity="0.34"
-                strokeWidth="1.5"
-              />
-            </svg>
-          )}
-
-          {transition === 'curve' && (
-            <svg
-              className="layer-seam-svg"
-              viewBox="0 0 1440 72"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,72 L0,38 Q720,-24 1440,38 L1440,72 Z"
-                fill="var(--surface-bg)"
-              />
-              <path
-                d="M0,38 Q720,-24 1440,38"
-                fill="none"
-                stroke="var(--accent-primary)"
-                strokeOpacity="0.32"
-                strokeWidth="1.5"
-              />
-            </svg>
-          )}
-
-          {transition === 'step' && (
-            <svg
-              className="layer-seam-svg"
-              viewBox="0 0 1440 64"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,64 L0,16 L520,16 L576,46 L1440,46 L1440,64 Z"
-                fill="var(--surface-bg)"
-              />
-              <path
-                d="M0,16 L520,16 L576,46 L1440,46"
-                fill="none"
-                stroke="var(--accent-secondary)"
-                strokeOpacity="0.36"
-                strokeWidth="1.5"
-              />
-            </svg>
-          )}
-
-          {transition === 'sweep' && (
-            <svg
-              className="layer-seam-svg"
-              viewBox="0 0 1440 68"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M0,68 L0,54 L1440,8 L1440,68 Z"
-                fill="var(--surface-bg)"
-              />
-              <path
-                d="M0,54 L1440,8"
-                fill="none"
-                stroke="var(--accent-primary)"
-                strokeOpacity="0.32"
-                strokeWidth="1.5"
-              />
-            </svg>
-          )}
-        </div>
-      )}
-
-      {/* Scroll-Driven Luminous Kinetic Circuit Seam + Layer Coordinate Tag */}
-      {sectionTag && (
-        <div className="layer-kinetic-bar" aria-hidden="true">
-          <div className="layer-kinetic-inner">
-            <span className="layer-tag-pill">
-              <span className="layer-tag-dot" />
-              <span>{sectionTag}</span>
-            </span>
-            <div className="layer-trace-track">
-              <Motion.span
-                className="layer-trace-fill"
-                style={{ scaleX: traceScaleX }}
-              />
-            </div>
-            <span className="layer-surface-code">
-              {surface.toUpperCase()} // LAYER
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* Subtle architectural micro-grid scoped to this layer */}
-      <div className="layer-grid-backdrop" aria-hidden="true" />
-
-      {/* Elevated animated layer content container */}
+      {/* Unfolding Architectural Sheet Rising Smoothly Over the Previous Layer */}
       <Motion.div
-        className="layer-band-inner"
-        style={{ y: contentY, opacity: contentOpacity }}
+        className="layer-unfold-sheet"
+        style={{
+          scale: sheetScale,
+          y: sheetY,
+          borderTopLeftRadius: sheetRadius,
+          borderTopRightRadius: sheetRadius,
+        }}
       >
-        {children}
+        {/* Luminous Scroll-Drawn Contour Line along Top Crest */}
+        {transition !== 'none' && (
+          <div className="layer-crest-line" aria-hidden="true">
+            <svg viewBox="0 0 1440 22" preserveAspectRatio="none" className="layer-crest-svg">
+              <path
+                d={contourPath}
+                fill="none"
+                stroke="var(--hairline)"
+                strokeWidth="1.2"
+              />
+              <Motion.path
+                d={contourPath}
+                fill="none"
+                stroke={transition === 'step' ? 'var(--accent-secondary)' : 'var(--accent-primary)'}
+                strokeWidth="2.4"
+                strokeOpacity="0.9"
+                style={{ pathLength: seamPathLength }}
+              />
+            </svg>
+          </div>
+        )}
+
+        {/* Parallax Micro-Grid Backdrop */}
+        <Motion.div
+          className="layer-grid-backdrop"
+          style={{ y: gridParallaxY }}
+          aria-hidden="true"
+        />
+
+        {/* Scroll-Driven Luminous Kinetic Circuit Seam + Layer Coordinate Tag */}
+        {sectionTag && (
+          <div className="layer-kinetic-bar" aria-hidden="true">
+            <div className="layer-kinetic-inner">
+              <Motion.span className="layer-tag-pill" style={{ x: tagX }}>
+                <span className="layer-tag-dot" />
+                <span>{sectionTag}</span>
+              </Motion.span>
+              <div className="layer-trace-track">
+                <Motion.span
+                  className="layer-trace-fill"
+                  style={{ scaleX: traceScaleX }}
+                />
+              </div>
+              <span className="layer-surface-code">
+                {surface.toUpperCase()} // LAYER
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Elevated Animated Layer Content Container */}
+        <Motion.div
+          className="layer-band-inner"
+          style={{ y: contentY, opacity: contentOpacity }}
+        >
+          {children}
+        </Motion.div>
       </Motion.div>
     </section>
   )

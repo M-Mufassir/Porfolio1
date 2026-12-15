@@ -1,15 +1,57 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion as Motion } from 'motion/react'
-import { Activity, ArrowUpRight, Compass, Cpu, Download, Globe, GraduationCap, MapPin } from 'lucide-react'
+import {
+  Activity,
+  ArrowUpRight,
+  Compass,
+  Cpu,
+  Download,
+  Globe,
+  GraduationCap,
+  Layers,
+  MapPin,
+  Radio,
+} from 'lucide-react'
 import { NumberTicker, SplitText } from './TextAnimations'
 
 const PILLAR_ICONS = [Cpu, Activity, Globe, Compass]
 
+const ARCHITECTURE_NODES = [
+  {
+    id: 'silicon',
+    step: 'L1',
+    icon: Cpu,
+    title: 'Silicon & Bare-Metal Firmware',
+    chips: ['ATmega328P', 'AVR ASM', 'Embedded C', 'PCB Bring-Up'],
+    signal: '16MHz • Register PWM • Interrupts',
+    accent: 'coral',
+  },
+  {
+    id: 'edge',
+    step: 'L2',
+    icon: Radio,
+    title: 'Control Loops, Robotics & IoT Edge',
+    chips: ['Raspberry Pi', 'PID Control', 'ESP32-CAM', 'UART / I2C'],
+    signal: 'Closed-Loop RPM • Live MJPEG • FSM',
+    accent: 'cyan',
+  },
+  {
+    id: 'software',
+    step: 'L3',
+    icon: Layers,
+    title: 'Production Web, 3D & Desktop Software',
+    chips: ['React + TS', 'Three.js / WebGL', 'Electron POS', 'Spring Boot'],
+    signal: 'Live Domains • Offline SQLite • REST APIs',
+    accent: 'cyan',
+  },
+]
+
 /**
- * Editorial Two-Column About Me Band (Inspired by Reference Images 2 & 3):
- * - Left: Framed cinematic portrait with precision corner ticks + credential badge
- * - Right: Narrative biography, 2x2 profile facts, animated KPI metrics & CTAs
- * - Bottom: 4 clean architectural capability pillars
+ * Editorial About Me Band (Zero duplicate photo!):
+ * - Left: Interactive Hardware-to-Software Architecture Blueprint Console
+ * - Right: Biography, 2x2 profile facts & CTAs
+ * - Bottom: Animated count-up metrics & 4 engineering capability pillars
  */
 export function About({
   aboutHighlights,
@@ -19,44 +61,99 @@ export function About({
   resumeLink,
   compact = false,
 }) {
+  const [activeNodeId, setActiveNodeId] = useState('edge')
+  const activeNode =
+    ARCHITECTURE_NODES.find((node) => node.id === activeNodeId) || ARCHITECTURE_NODES[1]
+
   return (
     <div className="section-open about-editorial-section">
       <div className="about-bio-grid">
-        {/* Left Column: Cinematic Portrait Frame */}
+        {/* Left Column: Interactive Systems Architecture Blueprint Console */}
         <Motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="about-portrait-col"
+          initial={{ opacity: 0, x: -26, y: 12 }}
+          whileInView={{ opacity: 1, x: 0, y: 0 }}
+          viewport={{ once: true, amount: 0.22 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="about-blueprint-col"
         >
-          <div className="about-portrait-frame">
+          <div className="arch-console-card" data-surface="navy">
             <span className="frame-tick tick-tl" aria-hidden="true" />
             <span className="frame-tick tick-tr" aria-hidden="true" />
             <span className="frame-tick tick-bl" aria-hidden="true" />
             <span className="frame-tick tick-br" aria-hidden="true" />
-            <img
-              src="/images/Mufassir.png"
-              alt="Mohamed Mufassir — Computer Systems Engineering Undergraduate and Co-Founder of TechTitude Labs"
-              className="about-portrait-img"
-              loading="lazy"
-            />
-            <div className="about-portrait-badge">
-              <span className="badge-dot" aria-hidden="true" />
-              <div>
-                <strong>TechTitude Labs</strong>
-                <span>Co-Founder &amp; Tech Lead</span>
+
+            {/* Console Chrome Header */}
+            <div className="arch-console-head">
+              <div className="arch-console-title">
+                <span className="arch-live-dot" aria-hidden="true" />
+                <span>SYS.PROFILE // STACK ARCHITECTURE</span>
+              </div>
+              <span className="arch-console-rev">REV 2026</span>
+            </div>
+
+            {/* Interactive Vertical Signal Bus connecting Silicon -> Edge -> Software */}
+            <div className="arch-nodes-stack" role="tablist" aria-label="Engineering architecture layers">
+              <span className="arch-bus-rail" aria-hidden="true">
+                <span className="arch-bus-pulse" />
+              </span>
+
+              {ARCHITECTURE_NODES.map((node) => {
+                const Icon = node.icon
+                const isActive = node.id === activeNodeId
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveNodeId(node.id)}
+                    onMouseEnter={() => setActiveNodeId(node.id)}
+                    className={`arch-node-btn ${isActive ? 'is-active' : ''} accent-${node.accent}`}
+                  >
+                    <div className="arch-node-top">
+                      <span className="arch-node-step">{node.step}</span>
+                      <span className="arch-node-icon" aria-hidden="true">
+                        <Icon size={16} />
+                      </span>
+                      <strong>{node.title}</strong>
+                    </div>
+
+                    <div className="arch-node-chips">
+                      {node.chips.map((chip) => (
+                        <span key={chip} className="arch-node-chip">
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Live Signal Telemetry Footer */}
+            <div className="arch-console-footer">
+              <div className="arch-signal-readout">
+                <span className="signal-kicker">ACTIVE BUS // {activeNode.step}</span>
+                <code>{activeNode.signal}</code>
+              </div>
+
+              <div className="arch-venture-strip">
+                <span className="badge-dot" aria-hidden="true" />
+                <div>
+                  <strong>TechTitude Labs</strong>
+                  <span>Co-Founder &amp; Tech Lead • SLIIT CSE</span>
+                </div>
               </div>
             </div>
           </div>
         </Motion.div>
 
-        {/* Right Column: Editorial Bio, Profile Matrix & Metrics */}
+        {/* Right Column: Editorial Bio, Profile Matrix & CTAs */}
         <Motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.58, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="about-story-col"
         >
           <span className="section-eyebrow">My Biography</span>
@@ -67,7 +164,7 @@ export function About({
             I engineer deterministic bare-metal firmware, closed-loop autonomous robotics, connected ESP32 IoT devices, and production-grade web &amp; desktop software. Whether writing AVR Assembly at the register level, tuning Raspberry Pi PID loops, or launching interactive 3D websites and POS systems, I bridge physical hardware and digital experience cleanly.
           </p>
 
-          {/* Clean 2x2 Profile Metadata Grid (Ref 3 John Watson style) */}
+          {/* Clean 2x2 Profile Metadata Grid */}
           <div className="about-facts-grid">
             <div className="about-fact-cell">
               <span className="fact-label">Name</span>
@@ -117,15 +214,15 @@ export function About({
         </Motion.div>
       </div>
 
-      {/* Animated Count-Up Metrics Bar */}
+      {/* Animated Count-Up Metrics Bar (4-col desktop, crisp 2x2 mobile!) */}
       <div className="about-metrics-band">
         {inlineMetrics.map((metric, idx) => (
           <Motion.div
             key={metric.label}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.4, delay: idx * 0.06 }}
+            initial={{ opacity: 0, y: 22, scale: 0.96 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.48, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
             className="about-metric-tile"
           >
             <div className="inline-metric-val">
@@ -144,17 +241,19 @@ export function About({
           return (
             <Motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.44, delay: index * 0.07 }}
+              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="about-pillar-card"
             >
               <div className="pillar-icon-badge" aria-hidden="true">
                 <Icon size={20} />
               </div>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
+              <div className="pillar-copy">
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
             </Motion.div>
           )
         })}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion as Motion, useScroll, useSpring } from 'motion/react'
-import { Command, Layers, Menu, Moon, X } from 'lucide-react'
+import { motion as Motion, useScroll, useSpring } from 'motion/react'
+import { Command, Layers, Moon, Search } from 'lucide-react'
 
 export function Header({
   brandProfile,
@@ -10,7 +10,6 @@ export function Header({
   toggleTheme,
   onOpenCommand,
 }) {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [headerTone, setHeaderTone] = useState('dark')
   const location = useLocation()
@@ -28,7 +27,6 @@ export function Header({
         return
       }
 
-      // Inspect which layered surface band sits behind the navbar vertical midpoint
       const probeY = 44
       const bands = document.querySelectorAll('[data-surface]')
       let matchedSurface = 'navy'
@@ -73,7 +71,7 @@ export function Header({
           </picture>
         </Link>
 
-        {/* Primary Multi-Page Navigation with Shared Spring Underline */}
+        {/* Desktop Multi-Page Navigation (Mobile moves to Floating Bottom Dock!) */}
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigationItems.map((item) => {
             const isActive =
@@ -105,11 +103,12 @@ export function Header({
             type="button"
             className="icon-action-btn cmdk-btn"
             onClick={onOpenCommand}
-            aria-label="Open quick navigation menu (Ctrl+K)"
+            aria-label="Open quick search & navigation (Ctrl+K)"
             title="Quick Jump (Ctrl+K)"
           >
-            <Command size={14} aria-hidden="true" />
-            <span>K</span>
+            <Command size={14} className="desktop-only-icon" aria-hidden="true" />
+            <Search size={15} className="mobile-only-icon" aria-hidden="true" />
+            <span className="cmdk-key-label">K</span>
           </button>
 
           <button
@@ -134,47 +133,11 @@ export function Header({
             )}
           </button>
 
-          <Link className="header-cta" to="/contact">
+          <Link className="header-cta desktop-only-cta" to="/contact">
             Let&apos;s Work
           </Link>
-
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            type="button"
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
       </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <Motion.nav
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="mobile-nav-drawer"
-            aria-label="Mobile navigation"
-          >
-            {navigationItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </Motion.nav>
-        )}
-      </AnimatePresence>
     </header>
   )
 }

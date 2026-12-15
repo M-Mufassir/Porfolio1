@@ -440,6 +440,7 @@ export function Projects({
               data-lenis-prevent
               tabIndex={-1}
             >
+              <div className="modal-mobile-handle" aria-hidden="true" />
               <div className="modal-header">
                 <div className="modal-tags">
                   <span className="modal-domain-label">{selectedProject.domainLabel}</span>
