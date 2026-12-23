@@ -30,7 +30,7 @@ const SHEET_ROUTES = [
   { label: 'About & Stack', desc: 'Bio & skills', to: '/about', icon: User },
   { label: 'Robotics Lab', desc: 'PID & AVR notes', to: '/robotics', icon: Cpu },
   { label: 'Experience', desc: 'Career & labs', to: '/experience', icon: Briefcase },
-  { label: 'Live Websites', desc: '9 software works', to: '/projects?category=software', icon: Globe },
+  { label: 'Live Websites', desc: '10 software works', to: '/projects?category=software', icon: Globe },
   { label: 'Hardware & IoT', desc: '8 embedded builds', to: '/projects?category=hardware', icon: Layers },
 ]
 

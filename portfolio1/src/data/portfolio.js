@@ -46,8 +46,8 @@ export const techRibbonItems = [
 ]
 
 export const inlineMetrics = [
-  { value: 17, suffix: '+', label: 'Systems & Websites Built' },
-  { value: 7, suffix: '', label: 'Live Client Web Platforms' },
+  { value: 18, suffix: '+', label: 'Systems & Websites Built' },
+  { value: 8, suffix: '', label: 'Live Client Web Platforms' },
   { value: 8, suffix: '+', label: 'Hardware & Robotics Builds' },
   { value: 2024, suffix: '+', label: 'TechTitude Labs Venture' },
 ]
@@ -227,6 +227,44 @@ export const projectCards = [
     repo: null,
     systemHighlight: 'Interactive 3D WebGL architectural showcase with upfront PBR shader pre-warming and luxury obsidian-gold brand presentation.',
     relatedSlugs: ['zahara-flora', 'travel-ready-tours', 'study-universe-sl'],
+  },
+  {
+    slug: 'saz-suisse',
+    category: 'software',
+    subCategory: 'website',
+    domain: 'software',
+    domainLabel: 'Luxury Jewellery & Gem Web',
+    type: 'Live Production Website',
+    liveUrl: 'https://sazsuizz.mohamedmufassir.me/',
+    displayUrl: 'sazsuizz.mohamedmufassir.me',
+    title: 'SAZ SUISSE — Gem & Jewellery Atelier',
+    seoTitle: 'SAZ SUISSE Gem & Jewellery Website — Built by Mohamed Mufassir',
+    seoDescription:
+      'Luxury Swiss-inspired Ceylon Sapphire & 22K gold jewellery web platform for SAZ SUISSE Gem & Jewellery in Mirigama, Sri Lanka with collection search, bridal showcase, and WhatsApp custom orders.',
+    keywords: [
+      'SAZ SUISSE Gem and Jewellery',
+      'Sri Lanka jewellery website design',
+      'Ceylon Sapphire jewellery web platform',
+      'luxury ecommerce React website',
+      'Mohamed Mufassir web development',
+    ],
+    summary:
+      'A luxury dark-gold editorial web platform for SAZ SUISSE Gem & Jewellery in Mirigama — showcasing 25+ years of Swiss goldsmithing mastery, certified untreated Ceylon Sapphires, bridal masterpieces, and bespoke WhatsApp custom orders.',
+    stack: ['React', 'Editorial Luxury UI', 'Collection Search', 'Dark/Light Theme', 'WhatsApp Custom Orders'],
+    architectureOverview:
+      'Engineered with a warm obsidian-and-champagne-gold editorial palette tailored for fine jewellery photography. Features a top heritage bar, instant collection search, dedicated Masterpieces, Bridal, Heritage, and Jewellery Guide sections, light/dark theme toggle, and direct WhatsApp custom order conversion.',
+    challengesAndLearnings:
+      'Fine jewellery buyers look for hallmark trust signals and immediate bespoke consultation. Integrating certified Ceylon Sapphire & 22K solid gold hallmark callouts directly alongside the Royal Ceylon Sapphire Suite hero and one-tap WhatsApp custom ordering bridges luxury branding with high inquiry conversion.',
+    points: [
+      'Crafted obsidian-and-gold luxury brand system highlighting Swiss precision and 22K solid gold hallmarks.',
+      'Structured navigation across Collections, Masterpieces, Bridal, Heritage, Jewellery Guide, and Custom Orders.',
+      'Integrated instant collection search, adaptive theme toggle, and direct WhatsApp custom order CTAs.',
+      'Deployed live on custom domain sazsuizz.mohamedmufassir.me with responsive desktop and mobile layouts.',
+    ],
+    images: ['/images/projects/software/saz-suisse.webp'],
+    repo: null,
+    systemHighlight: 'Luxury obsidian-and-gold jewellery storefront uniting Ceylon Sapphire storytelling, hallmark trust badges, and bespoke WhatsApp custom ordering.',
+    relatedSlugs: ['zahara-flora', 'm4r-constructions', 'darrine-mortier'],
   },
   {
     slug: 'zahara-flora',

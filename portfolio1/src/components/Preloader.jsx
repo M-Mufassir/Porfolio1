@@ -6,6 +6,7 @@ const CRITICAL_ASSETS = [
   '/images/mufassir-cutout.webp',
   '/images/projects/software/study-universe-sl.webp',
   '/images/projects/software/m4r-constructions.webp',
+  '/images/projects/software/saz-suisse.webp',
   '/images/projects/software/zahara-flora.webp',
   '/images/projects/software/bun-shop-website.webp',
   '/images/projects/software/darrine-mortier.webp',
